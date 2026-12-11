@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - Secure ATM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="container">
+        <h1>Create Your Account</h1>
+        <p>Register for your Secure ATM demo account.</p>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <p class="{{ category }}">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+            <label>Full Name</label>
+            <input type="text" name="name" required maxlength="80"
+                   placeholder="Enter your name">
+
+            <label>Create a 4-digit PIN</label>
+            <input type="password" name="pin" required
+                   pattern="[0-9]{4}" maxlength="4"
+                   inputmode="numeric" placeholder="Enter 4-digit PIN">
+
+            <button type="submit">Create Account</button>
+        </form>
+
+        <p>Already registered?
+            <a href="{{ url_for('login') }}">Login here</a>
+        </p>
+    </div>
+
+</body>
+</html>

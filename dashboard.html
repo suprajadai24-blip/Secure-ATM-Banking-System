@@ -1,0 +1,620 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure ATM | Dashboard</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f4f6fc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: #25304b;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            background: #202b50;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #a99aff;
+        }
+
+        .nav-title {
+            color: #aeb8d2;
+            font-size: 12px;
+            text-transform: uppercase;
+            margin: 25px 10px 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px;
+            color: #e2e7f5;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-bottom: 8px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #394775;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            min-width: 0;
+            padding: 35px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 27px;
+        }
+
+        .topbar p {
+            color: #7b849b;
+        }
+
+        .logout {
+            background: white;
+            color: #35416b;
+            padding: 11px 20px;
+            border: 1px solid #e2e5ef;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .welcome {
+            background: linear-gradient(115deg, #5368e9, #8152d9);
+            color: white;
+            padding: 30px;
+            border-radius: 18px;
+            margin-bottom: 25px;
+        }
+
+        .welcome h2 {
+            color: white;
+            margin: 0 0 10px;
+        }
+
+        .welcome p {
+            color: #e8eaff;
+        }
+
+        .balance-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 5px 20px rgba(35,45,85,.05);
+            margin-bottom: 25px;
+        }
+
+        .balance-card p {
+            color: #81899d;
+        }
+
+        .balance {
+            font-size: 35px;
+            font-weight: 700;
+            color: #27345b;
+        }
+
+        .section-title {
+            font-size: 21px;
+            margin: 30px 0 18px;
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .action-card {
+            background: white;
+            padding: 22px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(35,45,85,.05);
+        }
+
+        .action-card h3 {
+            color: #303d67;
+        }
+
+        .action-card p {
+            color: #81899d;
+            font-size: 13px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 13px 0 7px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dfe3ef;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border: none;
+            border-radius: 8px;
+            background: #5c62df;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #454bc4;
+        }
+
+        .history-card,
+        .receipt-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(35,45,85,.05);
+            margin-top: 25px;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 600px;
+        }
+
+        th, td {
+            text-align: left;
+            padding: 15px;
+            border-bottom: 1px solid #edf0f6;
+            font-size: 14px;
+        }
+
+        th {
+            color: #727d99;
+            background: #f8f9fd;
+        }
+
+        .success, .error {
+            padding: 12px 16px;
+            border-radius: 9px;
+            margin-bottom: 12px;
+        }
+
+        .success {
+            background: #e7f8ef;
+            color: #18794e;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #c03939;
+        }
+
+        .receipt-card {
+            border: 1px solid #dcdafa;
+        }
+
+        .receipt-card h2 {
+            color: #4e55c9;
+            margin-top: 0;
+        }
+
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #edf0f6;
+            flex-wrap: wrap;
+        }
+
+        .receipt-row span {
+            color: #7b849b;
+        }
+
+        .receipt-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .receipt-actions button {
+            width: auto;
+            padding: 12px 22px;
+        }
+
+        .empty {
+            color: #81899d;
+            padding: 20px 0;
+        }
+
+        @media(max-width: 950px) {
+            .actions {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .main {
+                padding: 20px 14px;
+            }
+
+            .balance {
+                font-size: 29px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Secure<span>ATM</span></div>
+
+        <div class="nav-title">Main Menu</div>
+        <a href="#overview" class="nav-link active">▦ Dashboard</a>
+        <a href="#transactions" class="nav-link">↔ Transactions</a>
+        <a href="#history" class="nav-link">◷ History</a>
+
+        <div class="nav-title">Account</div>
+        <a href="{{ url_for('logout') }}" class="nav-link">⇥ Logout</a>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar" id="overview">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your personal banking space.</p>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout">
+                Logout
+            </a>
+        </div>
+
+        <div class="messages">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endwith %}
+        </div>
+
+        <section class="welcome">
+            <h2>Hello, {{ account_name }}!</h2>
+            <p>Welcome back to Secure ATM Banking.</p>
+            <p>Account Number: <strong>{{ account_no }}</strong></p>
+        </section>
+
+        <section class="balance-card">
+            <p>Total Available Balance</p>
+            <div class="balance">
+                ₹{{ "{:,.2f}".format(balance) }}
+            </div>
+            <p>Your current simulated account balance</p>
+        </section>
+
+        <h2 class="section-title" id="transactions">
+            Banking Services
+        </h2>
+
+        <section class="actions">
+
+            <div class="action-card">
+                <h3>＋ Deposit</h3>
+                <p>Add money to your demo account.</p>
+
+                <form method="POST" action="{{ url_for('transaction') }}">
+                    <input type="hidden" name="action" value="DEPOSIT">
+
+                    <label>Amount (₹)</label>
+                    <input type="number" name="amount"
+                           min="1" max="1000000" step="1" required>
+
+                    <button type="submit">Deposit Money</button>
+                </form>
+            </div>
+
+            <div class="action-card">
+                <h3>− Withdraw</h3>
+                <p>Withdraw money from your account.</p>
+
+                <form method="POST" action="{{ url_for('transaction') }}">
+                    <input type="hidden" name="action" value="WITHDRAW">
+
+                    <label>Amount (₹)</label>
+                    <input type="number" name="amount"
+                           min="1" max="1000000" step="1" required>
+
+                    <button type="submit">Withdraw Money</button>
+                </form>
+            </div>
+
+            <div class="action-card">
+                <h3>⇄ Transfer</h3>
+                <p>Transfer money to another demo account.</p>
+
+                <form method="POST" action="{{ url_for('transaction') }}">
+                    <input type="hidden" name="action" value="TRANSFER">
+
+                    <label>Receiver Account Number</label>
+                    <input type="text" name="receiver_account"
+                           required placeholder="Enter account number">
+
+                    <label>Amount (₹)</label>
+                    <input type="number" name="amount"
+                           min="1" max="1000000" step="1" required>
+
+                    <button type="submit">Transfer Money</button>
+                </form>
+            </div>
+
+        </section>
+
+        {% if receipt %}
+        <section class="receipt-card" id="receipt">
+
+            <h2>✓ Transaction Receipt</h2>
+            <p>Your transaction was completed successfully.</p>
+
+            <div class="receipt-row">
+                <span>Transaction ID</span>
+                <strong>{{ receipt.transaction_id }}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Transaction Type</span>
+                <strong>{{ receipt.type }}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Amount</span>
+                <strong>₹{{ "{:,.2f}".format(receipt.amount) }}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Date and Time</span>
+                <strong>{{ receipt.date }}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Account Number</span>
+                <strong>{{ receipt.account_no }}</strong>
+            </div>
+
+            <div class="receipt-row">
+                <span>Other Account</span>
+                <strong>{{ receipt.other_account }}</strong>
+            </div>
+
+            <div class="receipt-actions">
+                <button type="button" onclick="printReceipt()">
+                    🖨 Print Receipt
+                </button>
+            </div>
+
+        </section>
+        {% endif %}
+
+        <section class="history-card" id="history">
+
+            <h2>Recent Transactions</h2>
+            <p style="color:#81899d;">
+                Your account transaction history
+            </p>
+
+            {% if transactions %}
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Date</th>
+                            <th>Other Account</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for transaction in transactions %}
+                        <tr>
+                            <td>{{ transaction.transaction_id }}</td>
+                            <td>{{ transaction.type }}</td>
+                            <td>₹{{ "{:,.2f}".format(transaction.amount) }}</td>
+                            <td>{{ transaction.date }}</td>
+                            <td>{{ transaction.other_account or "-" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            {% else %}
+                <p class="empty">
+                    No transactions yet. Make your first transaction!
+                </p>
+            {% endif %}
+
+        </section>
+
+        <p style="text-align:center;color:#929bb0;margin-top:30px;">
+            Secure ATM Banking Simulator | Educational Project
+        </p>
+
+    </main>
+</div>
+
+<script>
+function printReceipt() {
+    const receipt = document.getElementById("receipt");
+
+    if (!receipt) {
+        alert("No transaction receipt available.");
+        return;
+    }
+
+    const printWindow = window.open(
+        "",
+        "_blank",
+        "width=700,height=700"
+    );
+
+    if (!printWindow) {
+        alert("Please allow pop-ups to print your receipt.");
+        return;
+    }
+
+    const receiptContent = receipt.cloneNode(true);
+
+    const actions = receiptContent.querySelector(".receipt-actions");
+    if (actions) {
+        actions.remove();
+    }
+
+    const printStyles = `
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                padding: 35px;
+                color: #222;
+            }
+
+            .receipt-card {
+                max-width: 500px;
+                margin: auto;
+                padding: 25px;
+                border: 1px dashed #555;
+            }
+
+            h2 {
+                text-align: center;
+                color: #27345b;
+            }
+
+            p {
+                text-align: center;
+            }
+
+            .receipt-row {
+                display: flex;
+                justify-content: space-between;
+                gap: 15px;
+                padding: 12px 0;
+                border-bottom: 1px solid #ddd;
+            }
+
+            .receipt-row span {
+                color: #555;
+            }
+
+            .footer {
+                text-align: center;
+                margin-top: 25px;
+                font-size: 12px;
+            }
+
+            @media print {
+                body {
+                    padding: 10px;
+                }
+            }
+        </style>
+    `;
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html>
+        <head>
+            <title>Secure ATM Transaction Receipt</title>
+            ${printStyles}
+        </head>
+        <body>
+            <div class="receipt-card">
+                <h2>SECURE ATM</h2>
+                <p>TRANSACTION RECEIPT</p>
+                ${receiptContent.innerHTML}
+                <div class="footer">
+                    Thank you for using Secure ATM.<br>
+                    Educational Banking Simulator
+                </div>
+            </div>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+
+    printWindow.onload = function() {
+        printWindow.focus();
+        printWindow.print();
+    };
+}
+</script>
+
+</body>
+</html>
